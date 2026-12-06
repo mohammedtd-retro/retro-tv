@@ -208,14 +208,14 @@ body[data-theme] .tvwrap:has(.tv.full){max-width:none}
 @media(max-width:520px){.themes button{padding:8px 12px}}
 
 /* ===== realism (fx): desktop Chrome/Firefox only, auto-falls back ===== */
-body.fx[data-theme]:not([data-theme=classic]) .tv:not(.full) .screen iframe{filter:url(#crt) saturate(var(--sat,1))}
+body.crtfx[data-theme]:not([data-theme=classic]) .tv:not(.full) .screen iframe{filter:url(#crt) saturate(var(--sat,1))}
 .fxl{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;display:none;
  background:repeating-linear-gradient(90deg,rgba(255,40,40,.07) 0,rgba(255,40,40,.07) 1px,rgba(40,255,40,.07) 1px,rgba(40,255,40,.07) 2px,rgba(60,60,255,.07) 2px,rgba(60,60,255,.07) 3px),
  radial-gradient(circle at 18% 27%,#fff3 0,#fff0 1.2px),radial-gradient(circle at 63% 71%,#fff3 0,#fff0 1.5px),radial-gradient(circle at 82% 22%,#fff2 0,#fff0 1px),radial-gradient(circle at 35% 84%,#fff2 0,#fff0 1.3px),
  linear-gradient(rgba(70,80,90,.10),rgba(70,80,90,.10));animation:fxfl 3.1s steps(2) infinite}
 @keyframes fxfl{0%{opacity:.92}50%{opacity:1}100%{opacity:.95}}
 .fxr{position:absolute;inset:-6%;z-index:5;pointer-events:none;display:none;background:var(--photo) center/cover;filter:blur(9px) brightness(1.2);transform:scaleX(-1);opacity:.13;border-radius:inherit}
-body.fx[data-theme]:not([data-theme=classic]) .tv:not(.full) .fxl,body.fx[data-theme]:not([data-theme=classic]) .tv:not(.full) .fxr{display:block}
+body.crtfx[data-theme]:not([data-theme=classic]) .tv:not(.full) .fxl,body.crtfx[data-theme]:not([data-theme=classic]) .tv:not(.full) .fxr{display:block}
 #dbg{text-align:center;font:11px/1.4 monospace;color:#8a8a8a;padding:0 0 18px;opacity:.8;word-break:break-all}
 </style>
 </head>
@@ -459,7 +459,7 @@ setInterval(()=>{if(!on)$('pill').textContent='التلفاز مغلق • '+new
 const THEMES=[["classic","الأصلي"],["t50","50s"],["t60","60s"],["t70","70s"],["t80","80s"],["t90","90s"]];
 /* ===== TV photos: one entry per TV. To add a TV: upload the photo, add one line here. =====
  id, label, img, [imgW,imgH], screen [left,top,width,height] in photo px, radius in px, bg colors */
-const BUILD='v5.1-1440';
+const BUILD='v5.2-1450';
 const TVS=[
  {id:"tv1",n:"تلفاز 1",img:"tv1.jpg",wh:[1100,619],sc:[382,180,241,179],r:14,bg:"#4a3a24,#1e160c",ink:"#fff3dc",acc:"#9fd6c4"},
  {id:"tv2",n:"تلفاز 2",img:"tv2.jpg",wh:[1100,684],sc:[352,122,361,273],r:26,bg:"#5a3a46,#1c1014",ink:"#fff0e0",acc:"#e0a463"},
@@ -506,15 +506,15 @@ function dbg(){const e=document.getElementById('dbg');if(e)e.textContent='build 
   for(let y=0;y<256;y++)for(let x=0;x<256;x++){const u=x/255*2-1,v=y/255*2-1,r2=(u*u+v*v)/2,i=(y*256+x)*4;
    im.data[i]=Math.max(0,Math.min(255,Math.round(127.5+(-u*r2)*127.5)));im.data[i+1]=Math.max(0,Math.min(255,Math.round(127.5+(-v*r2)*127.5)));im.data[i+2]=128;im.data[i+3]=255;}
   g.putImageData(im,0,0);document.getElementById('crtMap').setAttribute('href',c.toDataURL());}catch(e){want=false;}
- FX=want;document.body.classList.toggle('fx',FX);dbgS.fx=FX?'on':'off';
+ FX=want;document.body.classList.toggle('crtfx',FX);dbgS.fx=FX?'on':'off';
  const sc=document.querySelector('.screen');const a=document.createElement('div');a.className='fxr';const b=document.createElement('div');b.className='fxl';sc.appendChild(a);sc.appendChild(b);
 })();
 let gotMsg=false,fxT=0;
-function fxOff(why){if(!FX)return;FX=false;document.body.classList.remove('fx');dbgS.fx='auto-off ('+why+')';try{localStorage.setItem('fxoff','1');}catch(e){}dbg();}
+function fxOff(why){if(!FX)return;FX=false;document.body.classList.remove('crtfx');dbgS.fx='auto-off ('+why+')';try{localStorage.setItem('fxoff','1');}catch(e){}dbg();}
 setInterval(()=>{if(FX&&on&&frame&&!gotMsg&&Date.now()-lastTAt>9000)fxOff('no player signal');dbg();},1000);
 build();
 </script>
-<div id="ver" style="position:static;text-align:center;font:11px/1.4 monospace;color:#8a8a8a;padding:14px 0 22px;opacity:.7">build v5.1-1440</div>
+<div id="ver" style="position:static;text-align:center;font:11px/1.4 monospace;color:#8a8a8a;padding:14px 0 22px;opacity:.7">build v5.2-1450</div>
 <div id="dbg"></div>
 </body>
 </html>
