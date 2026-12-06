@@ -37,6 +37,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;borde
 .scan{position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0,#0000 2px,#0002 3px)}
 .osd{position:absolute;top:7%;right:7%;z-index:6;direction:ltr;font:700 clamp(22px,5.5cqw,60px)/1 "Courier New",monospace;color:#7dff8a;text-shadow:0 0 6px #2f9,2px 2px #000;opacity:0;transition:opacity .4s;text-align:left}
 .osd.show{opacity:1;transition:none}
+.volosd{position:absolute;left:6%;right:6%;bottom:9%;z-index:7;display:flex;align-items:center;gap:3%;direction:ltr;opacity:0;transition:opacity .5s;pointer-events:none;background:#000a;padding:1.6% 2.4%;border-radius:4px}
+.volosd.show{opacity:1;transition:none}
+.volosd .vl{font:700 clamp(13px,3.4cqw,34px)/1 "Courier New",monospace;color:#7dff8a;text-shadow:0 0 6px #2f9,1px 1px #000;white-space:nowrap;min-width:5.5em;text-align:left;unicode-bidi:isolate}
+.vseg{flex:1;display:grid;grid-template-columns:repeat(20,1fr);gap:3px;height:clamp(10px,2.6cqw,26px)}
+.vseg i{background:#0d2a12;box-shadow:inset 0 0 0 1px #1d4a26}
+.vseg i.on{background:#7dff8a;box-shadow:0 0 6px #2f9,inset 0 0 0 1px #c9ffd0}
+body[data-theme=t50] .volosd .vl{color:#eee;text-shadow:0 0 6px #fff9}body[data-theme=t50] .vseg i.on{background:#eee;box-shadow:0 0 6px #fff9}
+body[data-theme=t60] .volosd .vl{color:#e9f5d0}body[data-theme=t60] .vseg i.on{background:#cfe9a0;box-shadow:0 0 6px #9c6}
 .osd small{display:block;font-size:.4em;margin-top:6px}
 .off{position:absolute;inset:0;z-index:3;background:#000;display:grid;place-items:center;color:#2f3a55;font-size:clamp(12px,2.6cqw,22px);text-align:center;padding:16px}
 .off.hide{display:none}
@@ -188,7 +196,7 @@ body[data-theme] .tvwrap:has(.tv.full){max-width:none}
         <div class="frame"><div class="screenbox"><div class="screen" id="screen">
           <div class="off" id="off">دوز على زر التشغيل باش يشعل التلفاز</div>
           <canvas id="noise" width="200" height="130" style="display:none;z-index:2"></canvas>
-          <canvas class="grain" id="grain" width="120" height="90"></canvas><div class="bleed"></div><div class="trk"></div><div class="scan"></div><div class="glare"></div><div class="osd" id="osd"></div>
+          <canvas class="grain" id="grain" width="120" height="90"></canvas><div class="bleed"></div><div class="trk"></div><div class="scan"></div><div class="glare"></div><div class="osd" id="osd"></div><div class="volosd" id="volosd"><span class="vl" id="volTxt" dir="rtl"></span><div class="vseg" id="volSeg"></div></div>
         </div></div></div>
         <div class="side"></div>
       </div>
@@ -320,9 +328,14 @@ $('bPower').onclick=pw;$('rPw').onclick=pw;
 $('bNext').onclick=()=>on?go(cur+1):power(true);
 $('bPrev').onclick=()=>on?go(cur-1):power(true,CHANNELS.length-1);
 $('bPlay').onclick=()=>{if(on)setPause(!paused);};
-$('bMute').onclick=()=>{muted=!muted;audio();ui();};
-const vu=()=>{vol=Math.min(100,vol+10);muted=false;audio();osdShow('VOL '+vol,1500);ui();};
-const vd=()=>{vol=Math.max(0,vol-10);audio();osdShow('VOL '+vol,1500);};
+$('bMute').onclick=()=>{muted=!muted;audio();ui();volShow();};
+let volT=null;
+(function(){const g=document.getElementById('volSeg');for(let k=0;k<20;k++)g.appendChild(document.createElement('i'));})();
+function volShow(){const v=muted?0:vol;document.getElementById('volTxt').textContent='الصوت '+v+'%';
+  [...document.getElementById('volSeg').children].forEach((e,k)=>e.classList.toggle('on',k<Math.round(v/5)));
+  const o=document.getElementById('volosd');o.classList.add('show');clearTimeout(volT);volT=setTimeout(()=>o.classList.remove('show'),1800);}
+const vu=()=>{vol=Math.min(100,vol+10);muted=false;audio();volShow();ui();};
+const vd=()=>{vol=Math.max(0,vol-10);audio();volShow();};
 $('bVU').onclick=vu;$('rVU').onclick=vu;$('bVD').onclick=vd;$('rVD').onclick=vd;
 $('bMenu').onclick=$('bList').onclick=()=>$('remote').scrollIntoView({behavior:'smooth',block:'center'});
 $('bFull').onclick=()=>{const f=tv.classList.toggle('full');if(f&&tv.requestFullscreen)tv.requestFullscreen().catch(()=>{});if(!f&&document.fullscreenElement)document.exitFullscreen();};
