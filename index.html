@@ -433,6 +433,21 @@ document.addEventListener('keydown',e=>{const k=e.key;
 setInterval(()=>{if(!on)$('pill').textContent='التلفاز مغلق • '+new Date().toLocaleTimeString('en-GB');},1000);
 
 const THEMES=[["classic","الأصلي"],["t50","50s"],["t60","60s"],["t70","70s"],["t80","80s"],["t90","90s"]];
+/* ===== TV photos: one entry per TV. To add a TV: upload the photo, add one line here. =====
+ id, label, img, [imgW,imgH], screen [left,top,width,height] in photo px, radius in px, bg colors */
+const TVS=[
+ {id:"tv1",n:"تلفاز 1",img:"tv1.jpg",wh:[1100,619],sc:[382,180,241,179],r:14,bg:"#4a3a24,#1e160c",ink:"#fff3dc",acc:"#9fd6c4"},
+ {id:"tv2",n:"تلفاز 2",img:"tv2.jpg",wh:[1100,684],sc:[352,122,361,273],r:26,bg:"#5a3a46,#1c1014",ink:"#fff0e0",acc:"#e0a463"},
+ {id:"tv3",n:"تلفاز 3",img:"tv3.jpg",wh:[1100,688],sc:[331,170,440,302],r:22,bg:"#3d4a40,#141a16",ink:"#f3efe2",acc:"#d8cfa8"},
+ {id:"room",n:"غرفتي",img:"room.jpg",wh:[880,840],sc:[206,362,472,300],r:18,bg:"#6b6650,#241f14",ink:"#fff6dc",acc:"#e3c36b"}
+];
+(function(){let c='';TVS.forEach(t=>{const [W,H]=t.wh,[l,tp,w,h]=t.sc,p=v=>(v*100).toFixed(3)+'%';const [b1,b2]=t.bg.split(',');
+ c+=`body[data-theme=${t.id}]{background:radial-gradient(ellipse at 50% 0,${b1} 0,${b2} 78%) fixed;--panel:linear-gradient(#2e2e32,#18181b);--ink:${t.ink};--acc:${t.acc};--photo:url(${t.img});--ar:${W}/${H};--sl:${p(l/W)};--st:${p(tp/H)};--sw:${p(w/W)};--sh:${p(h/H)};--sr:${(t.r/w*100).toFixed(2)}%/${(t.r/h*100).toFixed(2)}%;--tvw:${Math.min(W,880)}px}
+body[data-theme=${t.id}] .grain,body[data-theme=${t.id}] .scan,body[data-theme=${t.id}] .trk,body[data-theme=${t.id}] .bleed,body[data-theme=${t.id}] .glare{display:none}
+body[data-theme=${t.id}] .screen iframe{filter:saturate(var(--sat,1))}
+`;THEMES.push([t.id,t.n]);});
+ const st=document.createElement('style');st.textContent=c;document.head.appendChild(st);})();
+
 function setTheme(t){if(!THEMES.some(x=>x[0]===t))t="classic";document.body.dataset.theme=t;try{localStorage.setItem('tvTheme',t)}catch(e){}
  [...$('themes').children].forEach(b=>b.classList.toggle('cur',b.dataset.t===t));}
 THEMES.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=n;b.onclick=()=>setTheme(k);$('themes').appendChild(b);});
