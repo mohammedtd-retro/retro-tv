@@ -61,6 +61,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;borde
 .mini{aspect-ratio:1/1;background:#05080f;border-radius:10px;border:3px solid #5e78ad;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;color:#cfe3ff;padding:10px}
 .mini:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9cc4ff 1px,transparent 1.5px);background-size:37px 41px,59px 53px;background-position:0 0,17px 23px;opacity:.5}
 .mini span{position:relative}
+.guide{display:flex;flex-direction:column;gap:12px}.guide .card{max-width:none}
+.mini.mini2{aspect-ratio:auto!important;min-height:84px;font-size:14px;line-height:1.4;direction:auto}
+.guide .sub{margin-top:6px;font-size:12px;text-align:center;opacity:.75}
 .tag{background:#bfe3ff;color:#0b2a5a;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:800}
 .remote{background:linear-gradient(#cddbf5,#7f9ad0);border-radius:20px;padding:14px;box-shadow:0 14px 30px #0008,0 0 0 2px #52689a,inset 0 2px 0 #fff9;width:100%;max-width:240px;position:relative}
 .remote:before{content:"";position:absolute;top:-16px;left:50%;width:8px;height:16px;background:#8a98b8;border-radius:4px 4px 0 0}
@@ -205,7 +208,10 @@ body[data-theme] .tvwrap:has(.tv.full){max-width:none}
     <div class="base"></div>
   </div>
 
-  <div class="card sidecard"><h3><span>بعد قليل</span><span class="tag" id="nextNum">02</span></h3><div class="mini"><span id="nextName">—</span></div></div>
+  <div class="sidecard guide">
+    <div class="card"><h3><span>يشتغل الآن</span><span class="tag" id="nowNum">01</span></h3><div class="mini mini2"><span id="nowTitle">—</span></div></div>
+    <div class="card"><h3><span>بعد هاد الفيلم</span><span class="tag" id="nextNum">02</span></h3><div class="mini mini2"><span id="nextTitle">—</span></div><div class="sub" id="nextName"></div></div>
+  </div>
 
   <div class="remote" id="remote">
     <div class="rtop"><button class="rb" id="rVU">+</button><button class="rb" id="rVD">−</button></div>
@@ -243,10 +249,35 @@ function src(c){
 }
 function cmd(f,a){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*');}
 function setPause(p){paused=p;cmd(p?'pauseVideo':'playVideo');pc.classList.toggle('show',p);$('bPlay').textContent=p?'شغّل':'إيقاف مؤقت';}
+const tcache={};let curVid=null;
+async function vtitle(id){if(tcache[id])return tcache[id];
+  for(const u of ['https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+id,'https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id]){
+    try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j.title){tcache[id]=j.title;return j.title;}}catch(e){}}
+  return null;}
+async function guide(vd,list,idx){
+  if(!on)return;
+  if(vd&&vd.title)$('nowTitle').textContent=vd.title;
+  const nid=list&&typeof idx==='number'?list[idx+1]:null;
+  if(!nid){$('nextTitle').textContent=list&&idx===list.length-1?'—':'...';return;}
+  const t=await vtitle(nid);
+  if(on&&curVid===(vd&&vd.video_id))$('nextTitle').textContent=t||'—';}
+let lastList=null,lastIdx=null,lastVd=null;
+window.addEventListener('message',e=>{
+  if(!frame||e.source!==frame.contentWindow)return;
+  let d;try{d=JSON.parse(e.data);}catch(x){return;}
+  if(d.event!=='infoDelivery'&&d.event!=='initialDelivery')return;
+  const i=d.info||{};
+  if(i.playlist)lastList=i.playlist;
+  if(typeof i.playlistIndex==='number')lastIdx=i.playlistIndex;
+  if(i.videoData&&i.videoData.video_id){lastVd=i.videoData;}
+  if(lastVd&&lastVd.video_id!==curVid&&lastList&&lastIdx!==null){curVid=lastVd.video_id;guide(lastVd,lastList,lastIdx);}
+});
+function listen(){cmd0({event:'listening',id:1,channel:'widget'});}
+function cmd0(o){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(JSON.stringify(o),'*');}
 function audio(){cmd('setVolume',[vol]);cmd(muted?'mute':'unMute');}
 function ui(){
   const c=CHANNELS[cur],n=CHANNELS[(cur+1)%CHANNELS.length];
-  $('chipTxt').textContent=c.name; $('nextName').textContent=n.name; $('nextNum').textContent=pad((cur+1)%CHANNELS.length);
+  $('chipTxt').textContent=c.name; $('nextName').textContent=n.name; $('nowNum').textContent=pad(cur); if(!on){$('nowTitle').textContent='—';$('nextTitle').textContent='—';} $('nextNum').textContent=pad((cur+1)%CHANNELS.length);
   [...tiles.children].forEach((b,i)=>b.classList.toggle('cur',on&&i===cur));
   $('bMute').textContent=muted?'رجع الصوت':'كتم الصوت';
   tv.classList.toggle('on',on);
@@ -257,9 +288,9 @@ function osdShow(h,ms){osd.innerHTML=h;osd.classList.add('show');clearTimeout(os
 function burst(ms,done){const g=noise.getContext('2d'),img=g.createImageData(200,130);noise.style.display='block';clearInterval(noiseT);
   const d=()=>{const p=img.data;for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=Math.random()*255;p[i+3]=255;}g.putImageData(img,0,0);};d();noiseT=setInterval(d,60);
   setTimeout(()=>{clearInterval(noiseT);noise.style.display='none';done&&done();},ms);}
-function load(){paused=false;pc.classList.remove('show');$('bPlay').textContent='إيقاف مؤقت';if(frame){frame.remove();frame=null;}
+function load(){curVid=null;lastList=null;lastIdx=null;lastVd=null;$('nowTitle').textContent='...';$('nextTitle').textContent='...';paused=false;pc.classList.remove('show');$('bPlay').textContent='إيقاف مؤقت';if(frame){frame.remove();frame=null;}
   frame=document.createElement('iframe');frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.setAttribute('allowfullscreen','');
-  frame.title=CHANNELS[cur].name;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=src(CHANNELS[cur]);frame.onload=()=>setTimeout(audio,800);screen.insertBefore(frame,noise);}
+  frame.title=CHANNELS[cur].name;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=src(CHANNELS[cur]);frame.onload=()=>{[0,500,1500,3000].forEach(t=>setTimeout(listen,t));setTimeout(audio,800);};screen.insertBefore(frame,noise);}
 function go(i){cur=(i+CHANNELS.length)%CHANNELS.length;if(frame){frame.remove();frame=null;}burst(650,load);osdShow('CH '+pad(cur)+'<small>'+esc(CHANNELS[cur].name)+'</small>');ui();}
 function power(v,i){on=v;if(on){if(typeof i==='number')cur=i;off.classList.add('hide');go(cur);}
   else{if(frame){frame.remove();frame=null;}clearInterval(noiseT);noise.style.display='none';osd.classList.remove('show');off.classList.remove('hide');}ui();}
