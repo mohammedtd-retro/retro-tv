@@ -271,7 +271,7 @@ function resumeFor(i){const r=S[i];if(!r)return null;
   let k=list.indexOf(vid);
   for(let n=0;n<50;n++){const d=durC[vid];if(!d||t<d-3)break;
     if(k<0||k+1>=list.length){k=-1;t=0;break;}
-    t-=d;k++;vid=list[k];}
+    t-=d;k++;vid=list[k];if(!durC[vid]){t=0;break;}}
   if(durC[vid]&&t>=durC[vid]-3){t=0;}
   return {vid,t};}
 window.addEventListener('message',e=>{
