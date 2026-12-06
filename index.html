@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تلفازي TV</title>
@@ -441,6 +442,7 @@ setInterval(()=>{if(!on)$('pill').textContent='التلفاز مغلق • '+new
 const THEMES=[["classic","الأصلي"],["t50","50s"],["t60","60s"],["t70","70s"],["t80","80s"],["t90","90s"]];
 /* ===== TV photos: one entry per TV. To add a TV: upload the photo, add one line here. =====
  id, label, img, [imgW,imgH], screen [left,top,width,height] in photo px, radius in px, bg colors */
+const BUILD='v4.1-1414';
 const TVS=[
  {id:"tv1",n:"تلفاز 1",img:"tv1.jpg",wh:[1100,619],sc:[382,180,241,179],r:14,bg:"#4a3a24,#1e160c",ink:"#fff3dc",acc:"#9fd6c4"},
  {id:"tv2",n:"تلفاز 2",img:"tv2.jpg",wh:[1100,684],sc:[352,122,361,273],r:26,bg:"#5a3a46,#1c1014",ink:"#fff0e0",acc:"#e0a463"},
@@ -452,7 +454,7 @@ function fitTV(){const sc=document.querySelector('.screen');if(!sc)return;const 
  const W=Math.max(w,h*16/9)*1.32,H=W*9/16;sc.style.setProperty('--is',(W/960).toFixed(5));sc.style.setProperty('--il',((w-W)/2)+'px');sc.style.setProperty('--it',((h-H)/2)+'px');}
 (function(){const sc=document.querySelector('.screen');if(sc&&window.ResizeObserver)new ResizeObserver(fitTV).observe(sc);addEventListener('resize',fitTV);setInterval(fitTV,1500);})();
 (function(){let c='';TVS.forEach(t=>{const [W,H]=t.wh,[l,tp,w,h]=t.sc,p=v=>(v*100).toFixed(3)+'%';const [b1,b2]=t.bg.split(',');
- c+=`body[data-theme=${t.id}]{background:radial-gradient(ellipse at 50% 0,${b1} 0,${b2} 78%) fixed;--panel:linear-gradient(#2e2e32,#18181b);--ink:${t.ink};--acc:${t.acc};--photo:url(${t.img});--ar:${W}/${H};--sl:${p(l/W)};--st:${p(tp/H)};--sw:${p(w/W)};--sh:${p(h/H)};--sr:${(t.r/w*100).toFixed(2)}%/${(t.r/h*100).toFixed(2)}%;--tvw:${Math.min(W,880)}px}
+ c+=`body[data-theme=${t.id}]{background:radial-gradient(ellipse at 50% 0,${b1} 0,${b2} 78%) fixed;--panel:linear-gradient(#2e2e32,#18181b);--ink:${t.ink};--acc:${t.acc};--photo:url(${t.img}?${BUILD});--ar:${W}/${H};--sl:${p(l/W)};--st:${p(tp/H)};--sw:${p(w/W)};--sh:${p(h/H)};--sr:${(t.r/w*100).toFixed(2)}%/${(t.r/h*100).toFixed(2)}%;--tvw:${Math.min(W,880)}px}
 body[data-theme=${t.id}] .tv:not(.full) .screen iframe{inset:auto;left:0;top:0;width:960px;height:540px;max-width:none;transform-origin:0 0;transform:translate(var(--il,0px),var(--it,0px)) scale(var(--is,.3));}
 body[data-theme=${t.id}] .grain{opacity:.16}
 body[data-theme=${t.id}] .scan{opacity:.7}
@@ -475,6 +477,8 @@ setTheme(location.hash.slice(1)||saved);
 const gc=$('grain'),gg=gc.getContext('2d'),gi=gg.createImageData(120,90);
 setInterval(()=>{if(document.body.dataset.theme==='classic'||!on||document.hidden)return;const d=gi.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}gg.putImageData(gi,0,0);},70);
 build();
+document.getElementById('ver').textContent='build '+BUILD;
 </script>
+<div id="ver" style="position:static;text-align:center;font:11px/1.4 monospace;color:#8a8a8a;padding:14px 0 22px;opacity:.7"></div>
 </body>
 </html>
