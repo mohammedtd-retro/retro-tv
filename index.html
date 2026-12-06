@@ -98,6 +98,10 @@ body[data-theme=t60] .volosd .vl{color:#e9f5d0}body[data-theme=t60] .vseg i.on{b
 .fi .ft small{display:block;margin-top:4px;color:#7dff8a;font:12px 'Courier New',monospace;direction:ltr;text-align:right}
 .fi .fb{width:34px;border:0;background:#13265a;color:#8aa4d8;cursor:pointer;font-size:16px}
 .fi .fb.on{color:#ffd24a}.fi .fb.dn.on{color:#7dff8a}
+.fi .th{flex:none;width:112px;padding:0;border:0;background:#000;position:relative;cursor:pointer;overflow:hidden;border-left:2px solid #1d3f7a}
+.fi .th img{display:block;width:100%;height:100%;min-height:63px;object-fit:cover;filter:contrast(1.1) saturate(.85) brightness(.95)}
+.fi .th:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0,#0000 2px,#0003 3px),radial-gradient(ellipse at center,#0000 55%,#0009 100%);pointer-events:none}
+.fi.cur .th:before{content:'▶';position:absolute;z-index:2;right:6px;top:4px;color:#7dff8a;font-size:12px;text-shadow:0 0 6px #2f9}
 .fi .pg{height:3px;background:#7dff8a;display:block;margin-top:6px}
 .fi.watched .ft{opacity:.55}
 .fexit{border:0;border-radius:12px;padding:11px;font:700 14px inherit;font-family:inherit;cursor:pointer;color:#fff;background:linear-gradient(#4a7bc0,#1d3f7a);box-shadow:0 3px 0 #11264d}
@@ -338,7 +342,7 @@ function renderFilms(keepScroll){const box=$('flist');const sc=box.scrollTop;con
     shown++;if(shown>400)return;
     const p=P[id];const pct=p&&p.dur?Math.min(100,Math.round(p.t/p.dur*100)):0;
     const d=document.createElement('div');d.className='fi'+(id===cv?' cur':'')+(W[id]?' watched':'');d.dataset.id=id;
-    d.innerHTML='<button type="button" class="fb dn'+(W[id]?' on':'')+'" data-a="w" aria-label="تم المشاهدة" title="تم المشاهدة">✓</button><button type="button" class="ft"><span class="tt"></span>'+(p&&p.t>5?'<small>▶ '+fmt(p.t)+(p.dur?' / '+fmt(p.dur):'')+'</small>':'')+(pct?'<i class="pg" style="width:'+pct+'%"></i>':'')+'</button><button type="button" class="fb'+(F[id]?' on':'')+'" data-a="f" aria-label="المفضلة" title="المفضلة">'+(F[id]?'★':'☆')+'</button>';
+    d.innerHTML='<button type="button" class="th" aria-label="شغل"><img loading="lazy" alt="" src="https://img.youtube.com/vi/'+id+'/mqdefault.jpg"></button><button type="button" class="fb dn'+(W[id]?' on':'')+'" data-a="w" aria-label="تم المشاهدة" title="تم المشاهدة">✓</button><button type="button" class="ft"><span class="tt"></span>'+(p&&p.t>5?'<small>▶ '+fmt(p.t)+(p.dur?' / '+fmt(p.dur):'')+'</small>':'')+(pct?'<i class="pg" style="width:'+pct+'%"></i>':'')+'</button><button type="button" class="fb'+(F[id]?' on':'')+'" data-a="f" aria-label="المفضلة" title="المفضلة">'+(F[id]?'★':'☆')+'</button>';
     d.querySelector('.tt').textContent=t||'...';
     box.appendChild(d);});
   if(!shown)box.innerHTML='<div style="color:#8aa4d8;padding:14px;text-align:center;font-size:13px">'+(l.length?'ما لقينا والو':'—')+'</div>';
