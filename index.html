@@ -78,6 +78,29 @@ body[data-theme=t60] .volosd .vl{color:#e9f5d0}body[data-theme=t60] .vseg i.on{b
 .rtop{display:flex;justify-content:space-between;margin-bottom:6px}
 .rtop .rb{border-radius:12px;width:46px;height:40px;font-size:15px;font-weight:700}
 .rtop .rb:first-child{box-shadow:0 4px 0 #1f6a2c;background:radial-gradient(circle at 35% 30%,#3a8f50,#174a2a)}
+.filmbtn{display:block;width:100%;margin-top:10px;padding:11px 8px;border:0;border-radius:12px;cursor:pointer;font:700 15px inherit;font-family:inherit;color:#2a2008;background:linear-gradient(#e8d9a8,#b79a4f);box-shadow:0 4px 0 #6b5520}
+.filmbtn.act{background:linear-gradient(#9be8a8,#3a8f50);box-shadow:0 4px 0 #1f6a2c;color:#06210f}
+.filmpanel{position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:62vh;display:flex;flex-direction:column;gap:8px;padding:12px;background:linear-gradient(#cddbf5,#8ea7d6);color:#10224a;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px #000a,0 0 0 2px #52689a,inset 0 2px 0 #fff9;direction:rtl}
+.filmpanel[hidden]{display:none}
+@media(min-width:700px){.filmpanel{left:auto;right:14px;top:70px;bottom:14px;width:380px;max-height:none;border-radius:16px}}
+.fhead{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.fx{border:0;background:#10224a;color:#cfe3ff;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:15px}
+#fSearch{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:2px solid #52689a;background:#05080f;color:#7dff8a;font:600 14px 'Courier New',monospace;direction:rtl}
+#fSearch::placeholder{color:#5f8f6a}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:0;border-radius:999px;padding:6px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer;background:#0d1b3d;color:#cfe3ff}
+.chip.on{background:#f4f8ff;color:#10224a}
+.fstat{font-size:12px;opacity:.75;min-height:14px}
+.flist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:#05080f;border:3px solid #5e78ad;border-radius:10px;padding:6px;min-height:120px}
+.fi{display:flex;align-items:stretch;gap:6px;background:#0d1b3d;border-radius:8px;overflow:hidden;color:#cfe3ff}
+.fi.cur{outline:2px solid #7dff8a}
+.fi .ft{flex:1;border:0;background:none;color:inherit;font:600 13px/1.45 inherit;font-family:inherit;text-align:right;padding:8px 10px;cursor:pointer;display:block}
+.fi .ft small{display:block;margin-top:4px;color:#7dff8a;font:12px 'Courier New',monospace;direction:ltr;text-align:right}
+.fi .fb{width:34px;border:0;background:#13265a;color:#8aa4d8;cursor:pointer;font-size:16px}
+.fi .fb.on{color:#ffd24a}.fi .fb.dn.on{color:#7dff8a}
+.fi .pg{height:3px;background:#7dff8a;display:block}
+.fi.watched .ft{opacity:.55}
+.fexit{border:0;border-radius:12px;padding:11px;font:700 14px inherit;font-family:inherit;cursor:pointer;color:#fff;background:linear-gradient(#4a7bc0,#1d3f7a);box-shadow:0 3px 0 #11264d}
 .crow .rb{width:64px!important;font-size:13px!important;background:linear-gradient(#e8d9a8,#b79a4f)!important;box-shadow:0 4px 0 #6b5520!important;color:#2a2008}
 .rtop .rb:last-child{box-shadow:0 4px 0 #8f1f19;background:radial-gradient(circle at 35% 30%,#4a7bc0,#1d3f7a)}
 .rpw{display:grid;place-items:center;margin:4px 0 10px}
@@ -227,11 +250,20 @@ body[data-theme] .tvwrap:has(.tv.full){max-width:none}
     <div class="rtop crow"><button class="rb" id="rCD" aria-label="لون أقل">لون −</button><button class="rb" id="rCU" aria-label="لون أكثر">لون +</button></div>
     <div class="rpw"><button class="rb pw" id="rPw" aria-label="تشغيل">⏻</button></div>
     <div class="tiles" id="tiles"></div>
+    <button class="filmbtn" id="bFilm" type="button">🎞 مود الفيلم</button>
   </div>
   <div class="credits" id="credits">Photos (Wikimedia Commons): 50s Braun HF 1 (1958), Oliver Kurmis, public domain, <a href="https://commons.wikimedia.org/wiki/File:Braun_HF_1_v2.jpg">link</a> · 60s Telefunken PALcolor 708T (1967), Eckhard Etzold, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 DE</a>, <a href="https://commons.wikimedia.org/wiki/File:TelefunkenPALcolor708made1967.jpg">link</a> · 70s Nordmende Color 6840 (1970s), CJ Mancini, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Nordmende_Color_6840.tif">link</a> · 80s Grundig Super Color, BxHxTxCx, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Grundig_Colour_TV_(26693830146).jpg">link</a> · 90s Sharp VT-2118M TV/VCR, US Embassy Sweden, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Sharp_TV_and_VCR_combo_unit_(8049817804)_(cropped).jpg">link</a>. Photos were cropped and scaled. Screen overlay and filters are original.</div>
   <div class="hint">← → للتقليب · 1-9 لرقم القناة · M للكتم · F لملء الشاشة</div>
 </div>
 
+<div class="filmpanel" id="filmpanel" hidden>
+  <div class="fhead"><b id="fTitle">مود الفيلم</b><button type="button" class="fx" id="fClose" aria-label="سد">✕</button></div>
+  <input type="search" id="fSearch" placeholder="البحث ف الأفلام..." autocomplete="off">
+  <div class="fchips"><button type="button" class="chip on" data-f="all">الكل</button><button type="button" class="chip" data-f="fav">★ المفضلة</button><button type="button" class="chip" data-f="done">✓ تم المشاهدة</button></div>
+  <div class="fstat" id="fStat"></div>
+  <div class="flist" id="flist"></div>
+  <button type="button" class="fexit" id="fExit">📺 رجوع للتلفاز (مود البث)</button>
+</div>
 <script>
 /* ============================================================
    قائمة القنوات - بدّل هنا. سطر واحد لكل قناة: { name, type, id }
@@ -273,10 +305,10 @@ async function guide(vd,list,idx){
   const t=await vtitle(nid);
   if(on&&curVid===(vd&&vd.video_id))$('nextTitle').textContent=t||'—';}
 let lastList=null,lastIdx=null,lastVd=null,lastT=0,lastDur=0;
-let S={},durC={},lastTAt=0,COL={};
-try{const sv=JSON.parse(localStorage.getItem('rtv1')||'{}');if(sv.S)S=sv.S;if(sv.durC)durC=sv.durC;if(sv.COL)COL=sv.COL;if(typeof sv.cur==='number'&&sv.cur>=0&&sv.cur<CHANNELS.length)cur=sv.cur;}catch(e){}
-function persist(){try{localStorage.setItem('rtv1',JSON.stringify({S,durC,cur,COL}));}catch(e){}}
-function saveLeave(){const c=CHANNELS[cur];if(!frame||!lastVd||!lastVd.video_id)return;
+let S={},durC={},lastTAt=0,COL={},P={},W={},F={},LISTS={},film=false,filmRs=null;
+try{const sv=JSON.parse(localStorage.getItem('rtv1')||'{}');if(sv.S)S=sv.S;if(sv.durC)durC=sv.durC;if(sv.COL)COL=sv.COL;if(sv.P)P=sv.P;if(sv.W)W=sv.W;if(sv.F)F=sv.F;if(sv.LISTS)LISTS=sv.LISTS;if(sv.TT)Object.assign(tcache,sv.TT);if(typeof sv.cur==='number'&&sv.cur>=0&&sv.cur<CHANNELS.length)cur=sv.cur;}catch(e){}
+function persist(){try{localStorage.setItem('rtv1',JSON.stringify({S,durC,cur,COL,P,W,F,LISTS,TT:tcache}));}catch(e){}}
+function saveLeave(){if(film)return;const c=CHANNELS[cur];if(!frame||!lastVd||!lastVd.video_id)return;
   S[cur]={vid:lastVd.video_id,t:lastT,leftAt:lastTAt||Date.now(),list:lastList||(S[cur]&&S[cur].list)};persist();}
 function resumeFor(i){const r=S[i];if(!r)return null;
   let el=(Date.now()-r.leftAt)/1000,vid=r.vid,t=r.t+el,list=r.list||[];
@@ -286,12 +318,52 @@ function resumeFor(i){const r=S[i];if(!r)return null;
     t-=d;k++;vid=list[k];if(!durC[vid]){t=0;break;}}
   if(durC[vid]&&t>=durC[vid]-3){t=0;}
   return {vid,t};}
+function saveFilm(){if(!film||!frame||!lastVd||!lastVd.video_id)return;const id=lastVd.video_id;
+  P[id]={t:lastT,dur:lastDur||durC[id]||0,at:Date.now()};
+  if(P[id].dur&&lastT>=P[id].dur*0.9)W[id]=1;persist();if(!$('filmpanel').hidden)renderFilms(true);}
+function fmt(t){t=Math.floor(t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s).padStart(2,'0');}
+let ffilter='all',fq='',tq=[],tRun=0;
+function filmList(){return (film&&lastList&&lastList.length?lastList:(LISTS[cur]||lastList||[]));}
+function setFilmBtn(){const b=$('bFilm');b.classList.toggle('act',film);b.textContent=film?'🎞 قائمة الأفلام':'🎞 مود الفيلم';}
+function closePanel(){$('filmpanel').hidden=true;}
+function openPanel(){$('fTitle').textContent='مود الفيلم • '+CHANNELS[cur].name;$('filmpanel').hidden=false;renderFilms();fetchTitles();}
+function pumpTitles(){while(tRun<5&&tq.length){const id=tq.shift();if(tcache[id])continue;tRun++;vtitle(id).then(t=>{tRun--;if(t){const el=document.querySelector('.fi[data-id="'+id+'"] .tt');if(el)el.textContent=t;if(fq)renderFilms(true);persist();}pumpTitles();updStat();});}}
+function fetchTitles(){const l=filmList();tq=l.filter(id=>!tcache[id]);pumpTitles();updStat();}
+function updStat(){const l=filmList();const n=l.filter(id=>tcache[id]).length;$('fStat').textContent=l.length?(l.length+' فيلم'+(n<l.length?' • كنجيب العناوين '+n+'/'+l.length:'')):'كنسناو لائحة الأفلام... شغل القناة شوية.';}
+function renderFilms(keepScroll){const box=$('flist');const sc=box.scrollTop;const l=filmList();const q=fq.trim().toLowerCase();const cv=film&&lastVd?lastVd.video_id:null;
+  box.innerHTML='';let shown=0;
+  l.forEach(id=>{const t=tcache[id]||'';
+    if(ffilter==='fav'&&!F[id])return;if(ffilter==='done'&&!W[id])return;
+    if(q&&!t.toLowerCase().includes(q))return;
+    shown++;if(shown>400)return;
+    const p=P[id];const pct=p&&p.dur?Math.min(100,Math.round(p.t/p.dur*100)):0;
+    const d=document.createElement('div');d.className='fi'+(id===cv?' cur':'')+(W[id]?' watched':'');d.dataset.id=id;
+    d.innerHTML='<button type="button" class="fb dn'+(W[id]?' on':'')+'" data-a="w" aria-label="تم المشاهدة" title="تم المشاهدة">✓</button><button type="button" class="ft"><span class="tt"></span>'+(p&&p.t>5?'<small>▶ '+fmt(p.t)+(p.dur?' / '+fmt(p.dur):'')+'</small>':'')+(pct?'<i class="pg" style="width:'+pct+'%"></i>':'')+'</button><button type="button" class="fb'+(F[id]?' on':'')+'" data-a="f" aria-label="المفضلة" title="المفضلة">'+(F[id]?'★':'☆')+'</button>';
+    d.querySelector('.tt').textContent=t||'...';
+    box.appendChild(d);});
+  if(!shown)box.innerHTML='<div style="color:#8aa4d8;padding:14px;text-align:center;font-size:13px">'+(l.length?'ما لقينا والو':'—')+'</div>';
+  if(keepScroll)box.scrollTop=sc;}
+function playFilm(id){if(!on){on=true;off.classList.add('hide');}
+  if(film)saveFilm(); else saveLeave();
+  film=true;const p=P[id];filmRs={vid:id,t:p&&p.t>3&&!(p.dur&&p.t>=p.dur-5)?p.t:0};
+  if(frame){frame.remove();frame=null;}burst(650,load);osdShow('🎞<small>'+esc(CHANNELS[cur].name)+'</small>',2000);setFilmBtn();ui();
+  if(innerWidth<700)closePanel();else renderFilms(true);}
+$('bFilm').onclick=()=>{if(!$('filmpanel').hidden){closePanel();return;}if(!film&&!on){power(true);}openPanel();};
+$('fClose').onclick=closePanel;
+$('fExit').onclick=()=>{closePanel();if(film){go(cur);}};
+$('fSearch').oninput=e=>{fq=e.target.value;renderFilms();};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ffilter=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderFilms();});
+$('flist').addEventListener('click',e=>{const it=e.target.closest('.fi');if(!it)return;const id=it.dataset.id;const bt=e.target.closest('button');if(!bt)return;
+  if(bt.dataset.a==='f'){if(F[id])delete F[id];else F[id]=1;persist();renderFilms(true);}
+  else if(bt.dataset.a==='w'){if(W[id])delete W[id];else W[id]=1;persist();renderFilms(true);}
+  else playFilm(id);});
 window.addEventListener('message',e=>{
   if(!frame||e.source!==frame.contentWindow)return;
   let d;try{d=JSON.parse(e.data);}catch(x){return;}
   if(d.event!=='infoDelivery'&&d.event!=='initialDelivery')return;
   const i=d.info||{};
-  if(i.playlist)lastList=i.playlist;
+  if(i.videoData&&i.videoData.video_id&&lastVd&&i.videoData.video_id!==lastVd.video_id){lastT=0;lastDur=0;lastTAt=Date.now();}
+  if(i.playlist){lastList=i.playlist;LISTS[cur]=i.playlist;}
   if(typeof i.currentTime==='number'&&i.currentTime!==lastT){lastT=i.currentTime;lastTAt=Date.now();}
   if(typeof i.duration==='number'&&i.duration>0)lastDur=i.duration;
   if(i.videoData&&i.videoData.video_id&&lastDur)durC[i.videoData.video_id]=lastDur;
@@ -299,8 +371,8 @@ window.addEventListener('message',e=>{
   if(i.videoData&&i.videoData.video_id){lastVd=i.videoData;}
   if(lastVd&&lastVd.video_id!==curVid&&lastList){curVid=lastVd.video_id;const ix=lastList.indexOf(lastVd.video_id);guide(lastVd,lastList,ix>=0?ix:lastIdx);}
 });
-setInterval(()=>{if(on&&frame&&lastVd)saveLeave();},4000);
-addEventListener('pagehide',()=>{if(on&&frame&&lastVd)saveLeave();});
+setInterval(()=>{if(on&&frame&&lastVd){if(film)saveFilm();else saveLeave();}},4000);
+addEventListener('pagehide',()=>{if(on&&frame&&lastVd){if(film)saveFilm();else saveLeave();}});
 function listen(){cmd0({event:'listening',id:1,channel:'widget'});}
 function cmd0(o){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(JSON.stringify(o),'*');}
 function audio(){cmd('setVolume',[vol]);cmd(muted?'mute':'unMute');}
@@ -317,11 +389,11 @@ function osdShow(h,ms){osd.innerHTML=h;osd.classList.add('show');clearTimeout(os
 function burst(ms,done){const g=noise.getContext('2d'),img=g.createImageData(200,130);noise.style.display='block';clearInterval(noiseT);
   const d=()=>{const p=img.data;for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=Math.random()*255;p[i+3]=255;}g.putImageData(img,0,0);};d();noiseT=setInterval(d,60);
   setTimeout(()=>{clearInterval(noiseT);noise.style.display='none';done&&done();},ms);}
-function load(){applySat();const rs=resumeFor(cur);curVid=null;lastList=null;lastIdx=null;lastVd=null;lastT=rs?rs.t:0;lastTAt=Date.now();lastDur=0;$('nowTitle').textContent='...';$('nextTitle').textContent='...';paused=false;pc.classList.remove('show');$('bPlay').textContent='إيقاف مؤقت';if(frame){frame.remove();frame=null;}
+function load(){applySat();const rs=film&&filmRs?filmRs:resumeFor(cur);curVid=null;lastList=null;lastIdx=null;lastVd=null;lastT=rs?rs.t:0;lastTAt=Date.now();lastDur=0;$('nowTitle').textContent='...';$('nextTitle').textContent='...';paused=false;pc.classList.remove('show');$('bPlay').textContent='إيقاف مؤقت';if(frame){frame.remove();frame=null;}
   frame=document.createElement('iframe');frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.setAttribute('allowfullscreen','');
   frame.title=CHANNELS[cur].name;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=src(CHANNELS[cur],rs);frame.onload=()=>{[0,500,1500,3000].forEach(t=>setTimeout(listen,t));setTimeout(audio,800);};screen.insertBefore(frame,noise);}
-function go(i){saveLeave();cur=(i+CHANNELS.length)%CHANNELS.length;if(frame){frame.remove();frame=null;}burst(650,load);osdShow('CH '+pad(cur)+'<small>'+esc(CHANNELS[cur].name)+'</small>');ui();}
-function power(v,i){if(!v)saveLeave();on=v;if(on){if(typeof i==='number')cur=i;off.classList.add('hide');go(cur);}
+function go(i){if(film){saveFilm();film=false;closePanel();setFilmBtn();}else saveLeave();cur=(i+CHANNELS.length)%CHANNELS.length;if(frame){frame.remove();frame=null;}burst(650,load);osdShow('CH '+pad(cur)+'<small>'+esc(CHANNELS[cur].name)+'</small>');ui();}
+function power(v,i){if(!v){if(film)saveFilm();else saveLeave();}on=v;if(on){if(typeof i==='number')cur=i;off.classList.add('hide');go(cur);}
   else{if(frame){frame.remove();frame=null;}clearInterval(noiseT);noise.style.display='none';osd.classList.remove('show');off.classList.remove('hide');}ui();}
 const sh=document.createElement('div');sh.className='shield';screen.appendChild(sh);
 const pc=document.createElement('div');pc.className='pausecover';pc.textContent='❚❚ PAUSE';screen.appendChild(pc);
