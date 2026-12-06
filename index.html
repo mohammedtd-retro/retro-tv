@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تلفازي TV</title>
+<style>
+:root{--u:min(1px,.07vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#e9f1ff;min-height:100vh;
+ background:radial-gradient(ellipse 80% 50% at 50% 0,#1b3a73 0,transparent 70%),radial-gradient(ellipse 60% 40% at 100% 70%,#16336b 0,transparent 70%),#0a1430;
+ background-attachment:fixed;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;left:50%;top:-30vh;width:140vw;height:90vh;border-radius:50%;border:2px solid #4b79d433;transform:translateX(-50%) rotate(-8deg);pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;max-width:1700px;margin:0 auto;position:relative;z-index:2}
+.chip{background:#0d1d42cc;border:1px solid #3a5a9c;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;min-height:44px}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:62px;background:#0a173acc;border:1px solid #3a5a9c;border-radius:20px;padding:8px 16px;font-size:13px;font-weight:700;white-space:nowrap;direction:rtl}
+.ibtn{width:44px;height:44px;border-radius:14px;background:#0d1d42cc;border:1px solid #3a5a9c;font-size:20px;display:grid;place-items:center}
+/* stage */
+.stage{max-width:1700px;margin:0 auto;padding:46px 14px 40px;display:grid;gap:22px;grid-template-columns:1fr;justify-items:center;align-items:start;position:relative;z-index:1}
+.tvwrap{width:100%;max-width:880px}
+.tv{position:relative;border-radius:22px;background:linear-gradient(180deg,#dfe9fb 0,#a9bde3 12%,#8da5d3 60%,#7390c4 100%);padding:0;box-shadow:0 30px 60px #000a,0 0 0 2px #52689a,inset 0 2px 0 #fff9,inset 0 -4px 0 #4d649b;overflow:hidden}
+.tv .top-strip{height:16px;background:linear-gradient(#c9d8f3,#9bb0da);border-bottom:2px solid #5d74a6}
+.face{display:grid;grid-template-columns:7% 1fr 7%;background:linear-gradient(#c3d3ef,#9cb2db)}
+.face .side{background:linear-gradient(90deg,#d8e4fa,#aabfe4);box-shadow:inset 0 0 0 1px #6b82b4}
+.face .side:last-child{background:linear-gradient(270deg,#d8e4fa,#aabfe4)}
+.frame{padding:3.2% 0;background:linear-gradient(#6f89bd,#55709f)}
+.screen{position:relative;aspect-ratio:16/10.5;background:#000;border-radius:7% / 9%;overflow:hidden;box-shadow:inset 0 0 0 3px #1a2540,inset 0 0 40px #000,0 0 0 4px #3b507c}
+.screen iframe,.screen canvas{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.glare{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,#fff3 0,#fff0 28%),radial-gradient(ellipse at center,#0000 60%,#0009 100%)}
+.scan{position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0,#0000 2px,#0002 3px)}
+.osd{position:absolute;top:7%;right:7%;z-index:6;direction:ltr;font:700 clamp(22px,5.5cqw,60px)/1 "Courier New",monospace;color:#7dff8a;text-shadow:0 0 6px #2f9,2px 2px #000;opacity:0;transition:opacity .4s;text-align:left}
+.osd.show{opacity:1;transition:none}
+.osd small{display:block;font-size:.4em;margin-top:6px}
+.off{position:absolute;inset:0;z-index:3;background:#000;display:grid;place-items:center;color:#2f3a55;font-size:clamp(12px,2.6cqw,22px);text-align:center;padding:16px}
+.off.hide{display:none}
+.screenbox{container-type:inline-size}
+/* controls strip */
+.ctrl{display:flex;align-items:center;gap:clamp(6px,1.2vw,12px);padding:clamp(8px,1.6vw,14px) clamp(8px,2vw,18px);background:linear-gradient(#c7d6f1,#a1b6de);border-top:2px solid #5d74a6;flex-wrap:wrap;justify-content:center}
+.grp{display:flex;flex-direction:column;align-items:center;gap:4px}
+.grp>span{font-size:11px;font-weight:700;color:#1a2a52}
+.grp div{display:flex;gap:6px}
+.rb{width:clamp(40px,6.4vw,50px);height:clamp(40px,6.4vw,50px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a7bc0,#1d3f7a);color:#eaf2ff;font-size:19px;box-shadow:0 3px 0 #0e2250,inset 0 1px 0 #9bc0f5;display:grid;place-items:center}
+.rb:active,.sb:active{transform:translateY(2px)}
+.rb.pw{background:radial-gradient(circle at 35% 30%,#d6544b,#8f1f19);box-shadow:0 3px 0 #4e0f0b,inset 0 1px 0 #f5a29c}
+.led{width:14px;height:14px;border-radius:50%;background:#3a0f0f;box-shadow:inset 0 0 0 2px #1a0505}
+.on .led{background:#ff3b30;box-shadow:0 0 10px #f33}
+.sb{background:linear-gradient(#2a5a9c,#18407a);color:#eaf2ff;border-radius:6px;padding:12px 14px;font-weight:700;font-size:13px;min-height:42px;box-shadow:0 3px 0 #0e2250}
+.brand{background:#0b0f1d;border:2px solid #0006;border-radius:8px;padding:8px 14px;box-shadow:0 3px 8px #0006;font:900 22px/1 Georgia,serif;font-style:italic;color:#fff;letter-spacing:1px;display:flex;align-items:center;gap:6px}
+.brand b{background:#2b86ff;color:#fff;border-radius:6px;padding:2px 7px;font-style:normal;font-family:system-ui;font-size:15px}
+.base{height:14px;margin:0 6%;background:linear-gradient(#5b74a8,#3a4f7d);border-radius:0 0 14px 14px;box-shadow:0 14px 24px #0008}
+/* side cards */
+.card{background:linear-gradient(#cddbf5,#8ea7d6);border-radius:16px;padding:10px;box-shadow:0 14px 30px #0008,0 0 0 2px #52689a,inset 0 2px 0 #fff9;color:#10224a;width:100%;max-width:240px}
+.card h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.mini{aspect-ratio:1/1;background:#05080f;border-radius:10px;border:3px solid #5e78ad;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;color:#cfe3ff;padding:10px}
+.mini:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9cc4ff 1px,transparent 1.5px);background-size:37px 41px,59px 53px;background-position:0 0,17px 23px;opacity:.5}
+.mini span{position:relative}
+.tag{background:#bfe3ff;color:#0b2a5a;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:800}
+.remote{background:linear-gradient(#cddbf5,#7f9ad0);border-radius:20px;padding:14px;box-shadow:0 14px 30px #0008,0 0 0 2px #52689a,inset 0 2px 0 #fff9;width:100%;max-width:240px;position:relative}
+.remote:before{content:"";position:absolute;top:-16px;left:50%;width:8px;height:16px;background:#8a98b8;border-radius:4px 4px 0 0}
+.rtop{display:flex;justify-content:space-between;margin-bottom:6px}
+.rtop .rb{border-radius:12px;width:46px;height:40px;font-size:15px;font-weight:700}
+.rtop .rb:first-child{box-shadow:0 4px 0 #1f6a2c;background:radial-gradient(circle at 35% 30%,#3a8f50,#174a2a)}
+.rtop .rb:last-child{box-shadow:0 4px 0 #8f1f19;background:radial-gradient(circle at 35% 30%,#4a7bc0,#1d3f7a)}
+.rpw{display:grid;place-items:center;margin:4px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:radial-gradient(circle at 35% 30%,#fff,#b8cdee);color:#10224a;border-radius:16px;min-height:76px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:12px;box-shadow:0 3px 0 #3d5588;line-height:1.2;text-align:center}
+.tile .n{font:900 20px "Courier New",monospace;color:#1d3f7a}
+.tile.cur{outline:3px solid #2bd35b;background:radial-gradient(circle at 35% 30%,#eaffef,#9fe0b2)}
+.hint{order:9;grid-column:1/-1;text-align:center;font-size:12px;color:#7f98c8;line-height:1.7}
+/* fullscreen */
+.tv.full{position:fixed;inset:0;z-index:50;border-radius:0;max-width:none}
+.full .top-strip,.full .side,.full .ctrl,.full .base{display:none}
+.full .face{display:block;height:100%}
+.full .frame{padding:0;height:100%}
+.full .screen{aspect-ratio:auto;height:100%;border-radius:0}
+.tvmode .stage>.card,.tvmode .stage>.remote{display:none}
+/* order: phone = tv, remote, card */
+.tvwrap{order:1}.remote{order:2}.sidecard{order:3}
+@media(min-width:700px){.mini{aspect-ratio:16/7}.stage{grid-template-columns:1fr 1fr;padding-top:56px}.tvwrap{grid-column:1/-1}.remote,.sidecard{max-width:none}.tiles{grid-template-columns:repeat(4,1fr)}.sidecard{order:2}.remote{order:3}}
+@media(min-width:1100px){
+ .mini{aspect-ratio:1/1}
+ .stage{grid-template-columns:minmax(180px,1fr) minmax(0,880px) minmax(180px,1fr);padding-top:70px}
+ .tvwrap{grid-column:2;order:2}.sidecard{grid-column:3;order:3;margin-top:200px;justify-self:start;max-width:220px}.remote{grid-column:1;order:1;justify-self:end;max-width:240px;margin-top:20px}.tiles{grid-template-columns:repeat(2,1fr)}
+ .pill{top:14px}
+}
+@media(min-width:1900px){.tvwrap{max-width:1250px}.stage{grid-template-columns:minmax(220px,1fr) minmax(0,1250px) minmax(220px,1fr);padding-top:90px}.card,.remote{max-width:300px;font-size:1.15em}.chip,.pill{font-size:17px}.sb{font-size:16px}.rb{width:60px;height:60px}}
+
+/* ===== theme switcher ===== */
+.themes{order:0;grid-column:1/-1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
+.themes button{background:#0d1d42cc;color:#e9f1ff;border:1px solid #3a5a9c;border-radius:20px;padding:9px 16px;font-weight:800;font-size:14px;min-height:42px;direction:ltr}
+.themes button.cur{background:#e9f1ff;color:#0a1430;border-color:#fff}
+.legs{display:none}
+body{transition:background .4s}
+.tv,.frame,.screen,.ctrl,.rb,.sb,.side{transition:background .3s}
+/* shared panel recolor */
+body[data-theme] .card,body[data-theme] .remote{background:var(--panel,linear-gradient(#cddbf5,#8ea7d6));color:var(--ink,#10224a)}
+/* ===== photo themes: a real TV photo with the player laid on its screen ===== */
+body[data-theme]:not([data-theme=classic]):before{display:none}
+body[data-theme=t50]{background:radial-gradient(ellipse at 50% 0,#6a665e 0,#2b2a28 75%) fixed;--panel:linear-gradient(#e7e9e4,#b4b9b0);--ink:#23292a;--acc:#b9b9b0}
+body[data-theme=t60]{background:radial-gradient(ellipse at 50% 0,#6b4a2e 0,#24160c 75%) fixed;--panel:linear-gradient(#b9814a,#7c4e24);--ink:#fff3dc;--acc:#e0a463}
+body[data-theme=t70]{background:repeating-linear-gradient(90deg,#5a3318 0 38px,#4f2d15 38px 76px) fixed;--panel:linear-gradient(#a8743c,#7c4e24);--ink:#fff3dc;--acc:#ffb35a}
+body[data-theme=t80]{background:radial-gradient(ellipse at 20% 100%,#ff2d95aa 0,transparent 45%),radial-gradient(ellipse at 90% 0,#14d9ff77 0,transparent 45%),#13141a fixed;--panel:linear-gradient(#3a3d44,#23252a);--ink:#e6e6e6;--acc:#e0362e}
+body[data-theme=t90]{background:linear-gradient(#0e3a4d,#0a2230) fixed;--panel:linear-gradient(#c9cdd3,#8d9199);--ink:#0c0c0e;--acc:#8d9199}
+body[data-theme=t50]{--photo:url(photos/t50.jpg);--ar:960/1294;--sl:30.5%;--st:16.3%;--sw:41.5%;--sh:24%;--sr:20%/32%;--tvw:440px}
+body[data-theme=t60]{--photo:url(photos/t60.jpg);--ar:960/590;--sl:11.5%;--st:13.5%;--sw:58.5%;--sh:74%;--sr:9%/12%;--tvw:880px}
+body[data-theme=t70]{--photo:url(photos/t70.jpg);--ar:960/696;--sl:9.5%;--st:8.8%;--sw:67%;--sh:76%;--sr:5%/6%;--tvw:880px}
+body[data-theme=t80]{--photo:url(photos/t80.jpg);--ar:960/642;--sl:12.5%;--st:14.5%;--sw:57.5%;--sh:66.5%;--sr:6%/8%;--tvw:880px}
+body[data-theme=t90]{--photo:url(photos/t90.jpg);--ar:960/768;--sl:16%;--st:15.5%;--sw:63%;--sh:57.5%;--sr:4%/5%;--tvw:820px}
+body[data-theme]:not([data-theme=classic]) .tvwrap{max-width:var(--tvw)}
+body[data-theme]:not([data-theme=classic]) .tv{background:none;box-shadow:none;border-radius:0;padding:0;overflow:visible}
+body[data-theme]:not([data-theme=classic]) .top-strip,body[data-theme]:not([data-theme=classic]) .base,body[data-theme]:not([data-theme=classic]) .face .side{display:none}
+body[data-theme]:not([data-theme=classic]) .face{display:block;position:relative;aspect-ratio:var(--ar);background:var(--photo) center/100% 100% no-repeat;border-radius:10px}
+body[data-theme]:not([data-theme=classic]) .frame,body[data-theme]:not([data-theme=classic]) .screenbox{display:contents}
+body[data-theme]:not([data-theme=classic]) .screen{position:absolute;left:var(--sl);top:var(--st);width:var(--sw);height:var(--sh);aspect-ratio:auto;border-radius:var(--sr);box-shadow:none;container-type:inline-size}
+body[data-theme]:not([data-theme=classic]) .osd{font-size:clamp(14px,9cqw,52px)}
+body[data-theme]:not([data-theme=classic]) .off{background:#050505}
+body[data-theme]:not([data-theme=classic]) .glare{background:linear-gradient(120deg,#fff2 0,#fff0 30%),radial-gradient(ellipse at center,#0000 55%,#000a 100%)}
+body[data-theme]:not([data-theme=classic]) .ctrl{margin-top:12px;border-radius:14px;background:linear-gradient(#2b2b2e,#141417);border:1px solid #4a4a50;box-shadow:0 10px 24px #0008}
+body[data-theme]:not([data-theme=classic]) .grp>span{color:#cfd3dc}
+body[data-theme]:not([data-theme=classic]) .rb{background:radial-gradient(circle at 35% 30%,#f2f2f2,#7d7d7d);color:#1a1a1c;box-shadow:0 3px 0 #000}
+body[data-theme]:not([data-theme=classic]) .rb.pw{background:radial-gradient(circle at 35% 30%,#ef6a60,#9a231b);color:#fff}
+body[data-theme]:not([data-theme=classic]) .sb{background:#0b0b0d;color:var(--acc);border:1px solid #3a3a40;box-shadow:0 3px 0 #000}
+body[data-theme]:not([data-theme=classic]) .brand{background:#0b0b0d;border:1px solid #444;color:#eee}
+body[data-theme]:not([data-theme=classic]) .brand b{background:var(--acc);color:#111}
+body[data-theme=t80] .tile,body[data-theme=t80] .tile .n{color:#eee}body[data-theme=t80] .tile{background:linear-gradient(#777,#454545)}body[data-theme=t80] .tile .n{color:#7dff8a}
+/* ===== era filters on the player ===== */
+.grain{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:overlay;opacity:0;image-rendering:pixelated}
+.trk{position:absolute;left:0;right:0;height:9%;top:-10%;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(#fff0,#ffffff40 40%,#ffffff18 70%,#fff0);mix-blend-mode:screen}
+.bleed{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(90deg,#ff004433,#0000 8%,#0000 92%,#00aaff33)}
+@keyframes flick{0%,100%{opacity:1}20%{opacity:.86}22%{opacity:1}55%{opacity:.93}58%{opacity:.82}60%{opacity:1}85%{opacity:.9}}
+@keyframes roll{0%{top:-12%}100%{top:105%}}
+@keyframes jit{0%,100%{transform:translateX(0)}30%{transform:translateX(1px)}60%{transform:translateX(-1px)}}
+body[data-theme=t50] .screen iframe{filter:grayscale(1) contrast(1.35) brightness(.85) blur(1.8px);animation:flick .9s steps(1) infinite}
+body[data-theme=t50] .grain{opacity:.4}
+body[data-theme=t50] .scan{opacity:1;background:repeating-linear-gradient(0deg,#0000 0,#0000 2px,#0005 3px)}
+body[data-theme=t50] .trk{opacity:.5;animation:roll 7s linear infinite}
+body[data-theme=t60] .screen iframe{filter:saturate(.25) sepia(.25) contrast(1.1) brightness(.95) blur(1px)}
+body[data-theme=t60] .grain{opacity:.28}
+body[data-theme=t60] .scan{opacity:.9}
+body[data-theme=t60] .trk{opacity:.25;animation:roll 11s linear infinite}
+body[data-theme=t70] .screen iframe{filter:sepia(.35) saturate(.85) contrast(.9) brightness(1.06) hue-rotate(-8deg) blur(.7px)}
+body[data-theme=t70] .grain{opacity:.18}
+body[data-theme=t70] .scan{opacity:.55}
+body[data-theme=t80] .screen iframe{filter:saturate(1.3) contrast(1.12) blur(.8px) drop-shadow(2px 0 0 #ff2a4a55) drop-shadow(-2px 0 0 #1fa7ff55);animation:jit .4s steps(1) infinite}
+body[data-theme=t80] .grain{opacity:.35}
+body[data-theme=t80] .bleed{opacity:1}
+body[data-theme=t80] .trk{opacity:.9;animation:roll 5s linear infinite}
+body[data-theme=t80] .scan{opacity:.75}
+body[data-theme=t90] .screen iframe{filter:contrast(1.05) saturate(1.1) blur(.35px)}
+body[data-theme=t90] .grain{opacity:.08}
+body[data-theme=t90] .scan{opacity:.45}
+.credits{order:10;grid-column:1/-1;font-size:11px;line-height:1.7;color:#7f98c8;text-align:center;max-width:900px;direction:ltr}
+.credits a{color:#9fc0ff}
+/* fullscreen always wins */
+body[data-theme] .tv.full{position:fixed;inset:0;z-index:50;border-radius:0;padding:0;background:#000;max-width:none;box-shadow:none}
+body[data-theme] .tv.full .face{display:block;height:100%;aspect-ratio:auto;background:#000;border-radius:0}
+body[data-theme] .tv.full .frame,body[data-theme] .tv.full .screenbox{display:block;padding:0;background:#000;border:0;border-radius:0;box-shadow:none;height:100%}
+body[data-theme] .tv.full .screen{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+body[data-theme] .tv.full .side,body[data-theme] .tv.full .ctrl,body[data-theme] .tv.full .top-strip{display:none}
+body[data-theme] .tvwrap:has(.tv.full){max-width:none}
+@media(max-width:520px){.themes button{padding:8px 12px}}
+</style>
+</head>
+<body data-theme="classic">
+<div class="top">
+  <div class="chip" id="chipName">📡 <span id="chipTxt">—</span></div>
+  <div style="display:flex;gap:8px"><button class="ibtn" id="bTvMode" aria-label="وضع التلفاز">▣</button><button class="ibtn" id="bList" aria-label="القنوات">☰</button></div>
+</div>
+<div class="pill" id="pill">التلفاز مغلق</div>
+
+<div class="stage" id="stage">
+  <div class="themes" id="themes"></div>
+  <div class="tvwrap">
+    <div class="tv" id="tv">
+      <div class="top-strip"></div>
+      <div class="face">
+        <div class="side"></div>
+        <div class="frame"><div class="screenbox"><div class="screen" id="screen">
+          <div class="off" id="off">دوز على زر التشغيل باش يشعل التلفاز</div>
+          <canvas id="noise" width="200" height="130" style="display:none;z-index:2"></canvas>
+          <canvas class="grain" id="grain" width="120" height="90"></canvas><div class="bleed"></div><div class="trk"></div><div class="scan"></div><div class="glare"></div><div class="osd" id="osd"></div>
+        </div></div></div>
+        <div class="side"></div>
+      </div>
+      <div class="ctrl">
+        <div class="grp"><span>القائمة</span><div><button class="rb" id="bMenu" aria-label="القائمة">☰</button></div></div>
+        <div class="grp"><span>الصوت</span><div><button class="rb" id="bVD" aria-label="خفض الصوت">−</button><button class="rb" id="bVU" aria-label="رفع الصوت">+</button></div></div>
+        <div class="grp"><span>القناة</span><div><button class="rb" id="bPrev" aria-label="القناة السابقة">⏮</button><button class="rb" id="bNext" aria-label="القناة التالية">⏭</button></div></div>
+        <div class="grp"><span>تشغيل</span><div><button class="rb pw" id="bPower" aria-label="تشغيل">⏻</button></div></div>
+        <span class="led"></span>
+        <button class="sb" id="bFull">ملء الشاشة</button>
+        <button class="sb" id="bMute">كتم الصوت</button>
+        <button class="sb" id="bOpen">فتح فاليوتيوب ↗</button>
+        <div class="brand">تلفازي<b>TV</b></div>
+      </div>
+    </div>
+    <div class="base"></div>
+  </div>
+
+  <div class="card sidecard"><h3><span>بعد قليل</span><span class="tag" id="nextNum">02</span></h3><div class="mini"><span id="nextName">—</span></div></div>
+
+  <div class="remote" id="remote">
+    <div class="rtop"><button class="rb" id="rVU">+</button><button class="rb" id="rVD">−</button></div>
+    <div class="rpw"><button class="rb pw" id="rPw" aria-label="تشغيل">⏻</button></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="credits" id="credits">Photos (Wikimedia Commons): 50s Braun HF 1 (1958), Oliver Kurmis, public domain, <a href="https://commons.wikimedia.org/wiki/File:Braun_HF_1_v2.jpg">link</a> · 60s Telefunken PALcolor 708T (1967), Eckhard Etzold, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 DE</a>, <a href="https://commons.wikimedia.org/wiki/File:TelefunkenPALcolor708made1967.jpg">link</a> · 70s Nordmende Color 6840 (1970s), CJ Mancini, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Nordmende_Color_6840.tif">link</a> · 80s Grundig Super Color, BxHxTxCx, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Grundig_Colour_TV_(26693830146).jpg">link</a> · 90s Sharp VT-2118M TV/VCR, US Embassy Sweden, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Sharp_TV_and_VCR_combo_unit_(8049817804)_(cropped).jpg">link</a>. Photos were cropped and scaled. Screen overlay and filters are original.</div>
+  <div class="hint">← → للتقليب · 1-9 لرقم القناة · M للكتم · F لملء الشاشة</div>
+</div>
+
+<script>
+/* ============================================================
+   قائمة القنوات - بدّل هنا. سطر واحد لكل قناة: { name, type, id }
+   type "channel"  -> id ديال القناة (UC...) كيشغل آخر الفيديوهات ديالها
+   type "playlist" -> id ديال بلاي ليست (PL...)
+   type "video"    -> id ديال فيديو واحد أو لايف
+   ============================================================ */
+const CHANNELS = [
+  { name: "DiMA DRAMA MCN", type: "channel", id: "UCIoffwJiLlPt_Pg9M8CQN_w" },   // youtube.com/@DiMADRAMAMCN
+  { name: "Drama Maroc",    type: "channel", id: "UCdf_hgC8Lfe0-5jRHtO0xng" },   // youtube.com/@Bronox_vip
+];
+/* ============================================================ */
+const $=id=>document.getElementById(id);
+const tv=$('tv'),screen=$('screen'),off=$('off'),osd=$('osd'),noise=$('noise'),tiles=$('tiles');
+let on=false,cur=0,muted=false,vol=70,frame=null,osdT=null,noiseT=null;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const pad=n=>String(n+1).padStart(2,'0');
+function src(c){
+  const b='https://www.youtube.com/embed/';
+  const web=/^https?:$/.test(location.protocol);
+  const q='autoplay=1&playsinline=1&rel=0'+(web?'&enablejsapi=1&origin='+encodeURIComponent(location.origin):'');
+  if(c.type==='playlist')return b+'videoseries?list='+c.id+'&'+q;
+  if(c.type==='channel')return b+'videoseries?list=UU'+c.id.slice(2)+'&'+q;
+  return b+c.id+'?'+q;
+}
+function cmd(f,a){if(frame&&frame.contentWindow)frame.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*');}
+function audio(){cmd('setVolume',[vol]);cmd(muted?'mute':'unMute');}
+function ui(){
+  const c=CHANNELS[cur],n=CHANNELS[(cur+1)%CHANNELS.length];
+  $('chipTxt').textContent=c.name; $('nextName').textContent=n.name; $('nextNum').textContent=pad((cur+1)%CHANNELS.length);
+  [...tiles.children].forEach((b,i)=>b.classList.toggle('cur',on&&i===cur));
+  $('bMute').textContent=muted?'رجع الصوت':'كتم الصوت';
+  tv.classList.toggle('on',on);
+  $('pill').textContent=on?('يشتغل • CH '+pad(cur)+' • '+c.name):'التلفاز مغلق';
+}
+function build(){tiles.innerHTML='';CHANNELS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='tile';b.innerHTML='<span class="n">'+pad(i)+'</span><span>'+esc(c.name)+'</span>';b.onclick=()=>on?go(i):power(true,i);tiles.appendChild(b);});ui();}
+function osdShow(h,ms){osd.innerHTML=h;osd.classList.add('show');clearTimeout(osdT);osdT=setTimeout(()=>osd.classList.remove('show'),ms||2500);}
+function burst(ms,done){const g=noise.getContext('2d'),img=g.createImageData(200,130);noise.style.display='block';clearInterval(noiseT);
+  const d=()=>{const p=img.data;for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=Math.random()*255;p[i+3]=255;}g.putImageData(img,0,0);};d();noiseT=setInterval(d,60);
+  setTimeout(()=>{clearInterval(noiseT);noise.style.display='none';done&&done();},ms);}
+function load(){if(frame){frame.remove();frame=null;}
+  frame=document.createElement('iframe');frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.setAttribute('allowfullscreen','');
+  frame.title=CHANNELS[cur].name;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=src(CHANNELS[cur]);frame.onload=()=>setTimeout(audio,800);screen.insertBefore(frame,noise);}
+function go(i){cur=(i+CHANNELS.length)%CHANNELS.length;if(frame){frame.remove();frame=null;}burst(650,load);osdShow('CH '+pad(cur)+'<small>'+esc(CHANNELS[cur].name)+'</small>');ui();}
+function power(v,i){on=v;if(on){if(typeof i==='number')cur=i;off.classList.add('hide');go(cur);}
+  else{if(frame){frame.remove();frame=null;}clearInterval(noiseT);noise.style.display='none';osd.classList.remove('show');off.classList.remove('hide');}ui();}
+const pw=()=>power(!on);
+$('bPower').onclick=pw;$('rPw').onclick=pw;
+$('bNext').onclick=()=>on?go(cur+1):power(true);
+$('bPrev').onclick=()=>on?go(cur-1):power(true,CHANNELS.length-1);
+$('bMute').onclick=()=>{muted=!muted;audio();ui();};
+const vu=()=>{vol=Math.min(100,vol+10);muted=false;audio();osdShow('VOL '+vol,1500);ui();};
+const vd=()=>{vol=Math.max(0,vol-10);audio();osdShow('VOL '+vol,1500);};
+$('bVU').onclick=vu;$('rVU').onclick=vu;$('bVD').onclick=vd;$('rVD').onclick=vd;
+$('bMenu').onclick=$('bList').onclick=()=>$('remote').scrollIntoView({behavior:'smooth',block:'center'});
+$('bFull').onclick=()=>{const f=tv.classList.toggle('full');if(f&&tv.requestFullscreen)tv.requestFullscreen().catch(()=>{});if(!f&&document.fullscreenElement)document.exitFullscreen();};
+$('bOpen').onclick=()=>{const c=CHANNELS[cur];const u=c.type==='video'?'https://www.youtube.com/watch?v='+c.id:c.type==='playlist'?'https://www.youtube.com/playlist?list='+c.id:'https://www.youtube.com/channel/'+c.id;window.open(u,'_blank','noopener');};
+$('bTvMode').onclick=()=>{document.body.classList.toggle('tvmode');};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)tv.classList.remove('full');});
+document.addEventListener('keydown',e=>{const k=e.key;
+  if(k==='ArrowRight')$('bNext').click();else if(k==='ArrowLeft')$('bPrev').click();
+  else if(k==='m'||k==='M')$('bMute').click();else if(k==='f'||k==='F')$('bFull').click();
+  else if(k==='Escape')tv.classList.remove('full');
+  else if(/^[1-9]$/.test(k)&&+k<=CHANNELS.length){on?go(+k-1):power(true,+k-1);}});
+setInterval(()=>{if(!on)$('pill').textContent='التلفاز مغلق • '+new Date().toLocaleTimeString('en-GB');},1000);
+
+const THEMES=[["classic","الأصلي"],["t50","50s"],["t60","60s"],["t70","70s"],["t80","80s"],["t90","90s"]];
+function setTheme(t){if(!THEMES.some(x=>x[0]===t))t="classic";document.body.dataset.theme=t;try{localStorage.setItem('tvTheme',t)}catch(e){}
+ [...$('themes').children].forEach(b=>b.classList.toggle('cur',b.dataset.t===t));}
+THEMES.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=n;b.onclick=()=>setTheme(k);$('themes').appendChild(b);});
+let saved='classic';try{saved=localStorage.getItem('tvTheme')||'classic'}catch(e){}
+setTheme(location.hash.slice(1)||saved);
+const gc=$('grain'),gg=gc.getContext('2d'),gi=gg.createImageData(120,90);
+setInterval(()=>{if(document.body.dataset.theme==='classic'||!on||document.hidden)return;const d=gi.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}gg.putImageData(gi,0,0);},70);
+build();
+</script>
+</body>
+</html>
