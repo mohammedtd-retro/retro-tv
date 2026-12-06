@@ -477,8 +477,7 @@ setTheme(location.hash.slice(1)||saved);
 const gc=$('grain'),gg=gc.getContext('2d'),gi=gg.createImageData(120,90);
 setInterval(()=>{if(document.body.dataset.theme==='classic'||!on||document.hidden)return;const d=gi.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}gg.putImageData(gi,0,0);},70);
 build();
-document.getElementById('ver').textContent='build '+BUILD;
 </script>
-<div id="ver" style="position:static;text-align:center;font:11px/1.4 monospace;color:#8a8a8a;padding:14px 0 22px;opacity:.7"></div>
+<div id="ver" style="position:static;text-align:center;font:11px/1.4 monospace;color:#8a8a8a;padding:14px 0 22px;opacity:.7">build v4.1-1414</div>
 </body>
 </html>
