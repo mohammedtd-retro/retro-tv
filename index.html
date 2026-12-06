@@ -441,10 +441,19 @@ const TVS=[
  {id:"tv3",n:"تلفاز 3",img:"tv3.jpg",wh:[1100,688],sc:[331,170,440,302],r:22,bg:"#3d4a40,#141a16",ink:"#f3efe2",acc:"#d8cfa8"},
  {id:"room",n:"غرفتي",img:"room.jpg",wh:[880,840],sc:[206,362,472,300],r:18,bg:"#6b6650,#241f14",ink:"#fff6dc",acc:"#e3c36b"}
 ];
+
+function fitTV(){const sc=document.querySelector('.screen');if(!sc)return;const w=sc.clientWidth,h=sc.clientHeight;if(!w||!h)return;
+ const W=Math.max(w,h*16/9)*1.2,H=W*9/16;sc.style.setProperty('--iw',W+'px');sc.style.setProperty('--ih',H+'px');sc.style.setProperty('--il',((w-W)/2)+'px');sc.style.setProperty('--it',((h-H)/2)+'px');}
+(function(){const sc=document.querySelector('.screen');if(sc&&window.ResizeObserver)new ResizeObserver(fitTV).observe(sc);addEventListener('resize',fitTV);setInterval(fitTV,1500);})();
 (function(){let c='';TVS.forEach(t=>{const [W,H]=t.wh,[l,tp,w,h]=t.sc,p=v=>(v*100).toFixed(3)+'%';const [b1,b2]=t.bg.split(',');
  c+=`body[data-theme=${t.id}]{background:radial-gradient(ellipse at 50% 0,${b1} 0,${b2} 78%) fixed;--panel:linear-gradient(#2e2e32,#18181b);--ink:${t.ink};--acc:${t.acc};--photo:url(${t.img});--ar:${W}/${H};--sl:${p(l/W)};--st:${p(tp/H)};--sw:${p(w/W)};--sh:${p(h/H)};--sr:${(t.r/w*100).toFixed(2)}%/${(t.r/h*100).toFixed(2)}%;--tvw:${Math.min(W,880)}px}
-body[data-theme=${t.id}] .grain,body[data-theme=${t.id}] .scan,body[data-theme=${t.id}] .trk,body[data-theme=${t.id}] .bleed,body[data-theme=${t.id}] .glare{display:none}
-body[data-theme=${t.id}] .screen iframe{filter:saturate(var(--sat,1))}
+body[data-theme=${t.id}] .tv:not(.full) .screen iframe{left:var(--il,0);top:var(--it,0);width:var(--iw,100%);height:var(--ih,100%);inset:auto;left:var(--il,0);top:var(--it,0);filter:saturate(var(--sat,1)) contrast(1.06) brightness(1.03) blur(.45px)}
+body[data-theme=${t.id}] .grain{opacity:.16}
+body[data-theme=${t.id}] .scan{opacity:.7}
+body[data-theme=${t.id}] .trk{opacity:.12;animation:roll 9s linear infinite}
+body[data-theme=${t.id}] .bleed{opacity:.35}
+body[data-theme=${t.id}] .glare{background:linear-gradient(118deg,#fff4 0,#fff0 26%),radial-gradient(ellipse 80% 85% at 50% 50%,#0000 52%,#000b 100%)}
+body[data-theme=${t.id}] .tv:not(.full) .screen:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 22px 10px #000c,inset 0 0 3px 1px #000}
 `;THEMES.push([t.id,t.n]);});
  const st=document.createElement('style');st.textContent=c;document.head.appendChild(st);})();
 
